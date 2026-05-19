@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toxicplayers.com</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand">
+        <h1>Toxicplayers.com</h1>
+        <p>Report toxic players and browse verified evidence for Roblox, Minecraft, and Fortnite.</p>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-button active" data-page="home">Home</button>
+        <button class="nav-button" data-page="Roblox">Roblox</button>
+        <button class="nav-button" data-page="Minecraft">Minecraft</button>
+        <button class="nav-button" data-page="Fortnite">Fortnite</button>
+        <button class="nav-button" data-page="report">Report Player</button>
+      </nav>
+
+      <div class="auth-block">
+        <button id="themeToggle" class="theme-button">Light mode</button>
+        <span id="userEmailLabel" class="user-label"></span>
+        <button id="authButton" class="auth-button">Sign in with Google</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="loginSection" class="view login-view hidden">
+        <div class="login-card">
+          <h2>Sign in with Gmail</h2>
+          <p>Use your Gmail address to sign up and access the report dashboard.</p>
+          <input id="loginEmail" type="email" placeholder="you@gmail.com" />
+          <button id="loginSubmit" type="button">Sign in with Google</button>
+          <p class="hint">Only Gmail addresses are accepted.</p>
+          <p id="loginMessage" class="message"></p>
+        </div>
+      </section>
+
+      <section id="homeSection" class="view">
+        <div class="hero-card">
+          <h2>Welcome to Toxicplayers.com</h2>
+          <p>Browse reported players by category or submit evidence of toxic behavior for review.</p>
+          <p>This site exists to help stop toxic players and bullies by collecting proof and keeping the verification process under trusted review before any username is shared publicly.</p>
+          <p>When a report is submitted, a Gmail notification is opened automatically for the admin.</p>
+          <p>If you experience any issues with the website, message me on Gmail at <strong>yasprocool@gmail.com</strong>.</p>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h3>What it is</h3>
+            <p>A community-driven report board for toxic behavior in Roblox, Minecraft, and Fortnite.</p>
+          </div>
+          <div class="summary-card">
+            <h3>How it works</h3>
+            <p>Submit evidence, then the admin verifies the report before it becomes visible on the category page.</p>
+          </div>
+          <div class="summary-card">
+            <h3>Why it helps</h3>
+            <p>Keeps toxic players visible to the community while preventing false reports through verification.</p>
+          </div>
+          <div class="summary-card">
+            <h3>Get support</h3>
+            <p>Having trouble? Reach out via Gmail and I’ll help you get it fixed.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="categorySection" class="view hidden">
+        <div class="section-header">
+          <div>
+            <h2 id="categoryTitle"></h2>
+            <p id="categoryDescription"></p>
+          </div>
+          <div class="category-search">
+            <input id="searchInput" type="text" placeholder="Search player username..." />
+            <button id="searchButton" type="button">Search</button>
+          </div>
+        </div>
+        <div id="reportGrid" class="report-grid"></div>
+        <div id="emptyNotice" class="message"></div>
+      </section>
+
+      <section id="profileSection" class="view hidden">
+        <div class="section-header">
+          <div>
+            <h2 id="profileTitle"></h2>
+            <p id="profileMeta"></p>
+            <p id="profileLink" class="profile-link"></p>
+          </div>
+          <button id="backToCategory" class="back-button" type="button">Back to category</button>
+        </div>
+        <div id="profileContent" class="report-card"></div>
+      </section>
+
+      <section id="reportSection" class="view hidden">
+        <div class="form-card">
+          <h2>Report Player</h2>
+          <form id="reportForm">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select category</option>
+              <option value="Fortnite">Fortnite</option>
+              <option value="Roblox">Roblox</option>
+              <option value="Minecraft">Minecraft</option>
+            </select>
+
+            <label for="username">Player Username</label>
+            <input id="username" type="text" placeholder="Enter player username" required />
+
+            <label>Upload evidence</label>
+            <p class="hint">Upload exactly 3 photos, or upload 1 video file.</p>
+            <input id="evidenceFiles" type="file" accept="image/*,video/*" multiple required />
+
+            <div class="actions">
+              <button type="submit">Submit for Review</button>
+            </div>
+            <div id="reportMessage" class="message"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Only admin can verify reports. This demo simulates verification and sign-in in the browser.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
